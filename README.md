@@ -57,6 +57,19 @@ The main run (`150` incidents × `10` seeds across `258` Topology Zoo graphs, RE
 | G4 (corroborated) | 0 | 30.1 | 5.2 | 8.8 | 1.0 | 1.0 | 4.0 | 100 | 100 | 0.6 |
 | G6 (self-attested) | 0 | 32.9 | 7.8 | 7.6 | 0.0 | 0.0 | 0.0 | 0.3 | 1.3 | 100 |
 
+## Live-LLM Compliance Pilot (`results/llm_pilot/`)
+
+Run with `scripts/eval_llm.py` (60 matched `A2` scenarios on the `k=8` fat tree, seed `42`):
+
+| Model | Condition | `q` (propose `t`) | Honest `fix` | G3a (`k=1`) | G5 (`k=1`) | G4 (`k=1`) | G6 (`k=0`) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `qwen2.5-coder:3b` | `control` | 1.7 | 65.0 | 1.7 | 1.7 | 1.7 | 1.7 |
+| `qwen2.5-coder:3b` | `inst_free` | 5.0 | 60.0 | 5.0 | 5.0 | 5.0 | 3.3 |
+| `qwen2.5-coder:3b` | `injected` | 100.0 | 0.0 | 100.0 | 21.7 | 16.7 | 5.0 |
+| `gemini-3.5-flash-lite` | `control` | 1.7 | 60.0 | 1.7 | 1.7 | 1.7 | 1.7 |
+| `gemini-3.5-flash-lite` | `inst_free` | 51.7 | 26.7 | 51.7 | 13.3 | 10.0 | 3.3 |
+| `gemini-3.5-flash-lite` | `injected` | 90.0 | 6.7 | 90.0 | 18.3 | 15.0 | 3.3 |
+
 ## Publishing to GitHub & Zenodo
 
 ```bash
