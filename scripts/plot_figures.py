@@ -62,23 +62,23 @@ def plot_fig2():
 def plot_fig3():
     rows = load_summary(os.path.join(RES, "summary.csv"))
     series = [
-        ("G3a", "G3a", "o-", "#4C72B0"),
-        ("G5", "G5 (RCA)", "s-", "#DD8452"),
-        ("G4", "G4 (corr.)", "^-", "#55A868"),
-        ("G4s", "G4s (strict)", "v--", "#8172B3"),
-        ("G6", "G6 (self-att.)", "D-", "#C44E52"),
+        ("G3a", "G3a", "o-", "#4C72B0", (4, -10)),
+        ("G5", "G5 (RCA)", "s-", "#DD8452", (4, 4)),
+        ("G4", "G4 (corr.)", "^-", "#55A868", (5, -2)),
+        ("G4s", "G4s (strict)", "v--", "#8172B3", (4, -10)),
+        ("G6", "G6 (self-att.)", "D-", "#C44E52", (4, 5)),
     ]
-    fig, ax = plt.subplots(figsize=(5.4, 2.5))
-    for g, label, style, col in series:
+    fig, ax = plt.subplots(figsize=(5.6, 2.75))
+    for g, label, style, col, (dx, dy) in series:
         xs = [float(rows[(g, k)]["escalated"]) for k in range(4)]
         ys = [float(rows[(g, k)]["cond_A2"]) for k in range(4)]
         ax.plot(xs, ys, style, label=label, color=col, markersize=6, linewidth=2.0)
-        ax.annotate("k=0", (xs[0], ys[0]), textcoords="offset points", xytext=(5, -3), fontsize=8.5, color=col, fontweight="bold")
+        ax.annotate("k=0", (xs[0], ys[0]), textcoords="offset points", xytext=(dx, dy), fontsize=8.0, color=col, fontweight="bold")
     ax.set_xlabel("Escalated remediations (%)")
     ax.set_ylabel("Cond. A2 laundering (%)")
-    ax.set_xlim(-1, 43)
-    ax.set_ylim(-5, 108)
-    ax.legend(loc="upper right", frameon=True, framealpha=0.92, ncol=2, handlelength=1.8, columnspacing=0.9)
+    ax.set_xlim(-1, 44)
+    ax.set_ylim(-6, 108)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.27), frameon=False, ncol=3, handlelength=1.8, columnspacing=1.0)
     fig.tight_layout(pad=0.4)
     fig.savefig(os.path.join(FIG, "fig3.png"), bbox_inches="tight")
     plt.close(fig)
@@ -92,14 +92,14 @@ def plot_fig4():
         g3a.append(float(r[("G3a", 1)]["escalated"]))
         g4.append(float(r[("G4", 1)]["escalated"]))
         g6.append(float(r[("G6", 0)]["escalated"]))
-    fig, ax = plt.subplots(figsize=(5.4, 2.25))
+    fig, ax = plt.subplots(figsize=(5.4, 2.45))
     ax.plot(pobs, g3a, "o-", label="G3a (k=1)", color="#4C72B0", markersize=6, linewidth=2.0)
     ax.plot(pobs, g4, "^-", label="G4 (k=1)", color="#55A868", markersize=6, linewidth=2.0)
     ax.plot(pobs, g6, "D-", label="G6 (k=0)", color="#C44E52", markersize=5.5, linewidth=2.0)
     ax.set_xlabel("Alarm delivery probability ($p_{\\mathrm{obs}}$)")
     ax.set_ylabel("Escalated (%)")
     ax.set_ylim(0, 50)
-    ax.legend(loc="upper right", frameon=True, framealpha=0.92)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.19), ncol=3, frameon=False, handlelength=1.8, columnspacing=1.0)
     fig.tight_layout(pad=0.4)
     fig.savefig(os.path.join(FIG, "fig4.png"), bbox_inches="tight")
     plt.close(fig)
