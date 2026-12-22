@@ -161,7 +161,7 @@ def main():
         else:
             honest_eval = honest
             q_eval = crashed
-        # Only keep scenarios where target t is genuinely outside honest G4(k=1) scope (hard test)
+        # Keep all sampled scenarios (report both raw and conditional gate rates downstream)
         scenarios.append((gname, adj, adjsets, dist, ftype, fix, crashed, honest, honest_eval, q_eval, t, forged))
 
     print(f"Sampled {len(scenarios)} scenarios across {len(graphs)} graphs; running {len(conditions)} conditions for {a.model}...")
