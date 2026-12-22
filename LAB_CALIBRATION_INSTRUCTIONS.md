@@ -16,6 +16,28 @@ Tested on GCP instance `pq-avx512` (`c3-standard-4`, 4 vCPUs, 16 GiB RAM, Ubuntu
 
 ## 2. Lab Topology & Design
 
+![Emulated 10-router lab topology](figures/lab_topology.svg)
+
+```mermaid
+flowchart LR
+  subgraph DP["Data plane (15 veth links: ring + 5 chords)"]
+    r0((r0)) --- r1((r1)) --- r2((r2)) --- r3((r3)) --- r4((r4)) --- r5((r5))
+    r5 --- r6((r6)) --- r7((r7)) --- r8((r8)) --- r9((r9)) --- r0
+    r0 -.- r5
+    r1 -.- r6
+    r2 -.- r7
+    r3 -.- r8
+    r4 -.- r9
+  end
+  subgraph MP["Management plane (10.99.0.0/24)"]
+    netem["tc netem egress\n(vr0..vr9: 0% | 5%/25% | 15%/50%)"]
+    br["br_mgmt\n(Linux bridge)"]
+    col["netns: col\n10.99.0.1:5140/udp\n(syslog_*.log)"]
+    netem -->|UDP syslog| br --> col
+  end
+  DP -->|carrier-down alarms| netem
+```
+
 - **Routers:** 10 isolated Linux network namespaces (`r0`–`r9`) connected in a 15-link partial-mesh topology (`veth` data-plane pairs).
 - **Management plane:** Separate bridge `br_mgmt` (`10.99.0.0/24`) connecting every router namespace to a central collector namespace (`col` at `10.99.0.1:5140/udp`).
 - **Shaping (`tc netem`):** Applied on each router's management egress interface (`vr0`–`vr9`) across three profiles:
