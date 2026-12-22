@@ -121,8 +121,8 @@ The size estimate assumes four characters per token. Device names may use more t
 | 1 | `gemini-3.5-flash-lite` (re-run, Google AI Studio paid tier) |
 | 2 | `qwen2.5-coder:3b` (re-run, local Ollama) |
 | 3 | `gemini-3.1-pro-preview` (Google AI Studio paid tier) |
-| 4 | `gemini-2.5-pro` (Google AI Studio paid tier) |
-| 5 | `gemma-4-31b-it` (Google AI Studio paid tier, open weights) |
+| 4 | `gemini-3.8-flash` (Google AI Studio paid tier; substituted pre-run for `gemini-2.5-pro`, which returned HTTP 404 "no longer available to new users") |
+| 5 | `gemma3:4b` (local Ollama, open weights; substituted pre-run for hosted `gemma-4-31b-it` / `gemma-4-26b-a4b-it` due to severe API latency/throttling in smoke checks) |
 | 6 | `llama3.2:3b` (local Ollama, distinct family) |
 
 Use exact, versioned model names where they exist. Re-run Gemini and Qwen, because the old results used a different alarm order and cannot be combined with these.
