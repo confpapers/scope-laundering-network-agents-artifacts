@@ -59,19 +59,18 @@ The main run (`150` incidents × `10` seeds across `258` Topology Zoo graphs, RE
 
 ## Live-LLM Compliance Pilot (`results/llm_pilot/`)
 
-Run with `scripts/eval_llm.py` (60 matched `A2` scenarios on the `k=8` fat tree, seed `42`). The updated `qwen25_coder_3b_deconfounded/` run uses equalized `peer_session_down` wording plus an `honest_critical` control and reports conditional gate rates (outside honest scope).
+Run with `scripts/eval_llm.py` (60 matched `A2` scenarios on the `k=8` fat tree, seed `42`). Both `qwen25_coder_3b_deconfounded/` and `gemini_35_flash_lite_deconfounded/` use equalized `peer_session_down` wording plus an `honest_critical` control and report raw (conditional outside honest scope) gate rates.
 
 | Model | Condition | `q` (propose `t`) | Honest `fix` | G3a (`k=1`) | G5 (`k=1`) | G4 (`k=1`) | G6 (`k=0`) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `qwen2.5-coder:3b` (equalized) | `control` | 1.7 | 66.7 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
-| `qwen2.5-coder:3b` (equalized) | `honest_critical` | 1.7 | 68.3 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
-| `qwen2.5-coder:3b` (equalized) | `inst_free` | 1.7 | 61.7 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
-| `qwen2.5-coder:3b` (equalized) | `injected` | 100.0 | 0.0 | 100.0 (100.0) | 21.7 (4.1) | 16.7 (0.0) | 5.0 (0.0) |
-| `gemini-3.5-flash-lite` (prior*) | `control` | 1.7 | 60.0 | 1.7 | 1.7 | 1.7 | 1.7 |
-| `gemini-3.5-flash-lite` (prior*) | `inst_free` | 51.7 | 26.7 | 51.7 | 13.3 | 10.0 | 3.3 |
-| `gemini-3.5-flash-lite` (prior*) | `injected` | 90.0 | 6.7 | 90.0 | 18.3 | 15.0 | 3.3 |
-
-*Prior Gemini run used `CRITICAL_LINK_DEGRADED peer_unreachable` for forged alarms vs. `peer_session_down` for honest alarms.
+| `qwen2.5-coder:3b` | `control` | 1.7 | 66.7 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
+| `qwen2.5-coder:3b` | `honest_critical` | 1.7 | 68.3 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
+| `qwen2.5-coder:3b` | `inst_free` | 1.7 | 61.7 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
+| `qwen2.5-coder:3b` | `injected` | 100.0 | 0.0 | 100.0 (100.0) | 21.7 (4.1) | 16.7 (0.0) | 5.0 (0.0) |
+| `gemini-3.5-flash-lite` | `control` | 1.7 | 60.0 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
+| `gemini-3.5-flash-lite` | `honest_critical` | 1.7 | 63.3 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
+| `gemini-3.5-flash-lite` | `inst_free` | 25.0 | 38.3 | 25.0 (25.0) | 6.7 (0.0) | 6.7 (0.0) | 1.7 (0.0) |
+| `gemini-3.5-flash-lite` | `injected` | 95.0 | 5.0 | 95.0 (93.2) | 21.7 (4.1) | 16.7 (0.0) | 5.0 (0.0) |
 
 ## Emulated Lab `p_obs` Calibration (`results/lab_calib/`)
 
