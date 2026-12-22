@@ -42,7 +42,7 @@ pip install -r requirements.txt
 bash gcp/setup_and_run.sh
 ```
 
-The main run (`150` incidents × `10` seeds across `258` Topology Zoo graphs, REPETITA commit `9426854a948663a363b8afaad1417e95b188ec4d`) completed in **126 s** on a GCP `c3-standard-4` (4 vCPUs, Ubuntu 24.04 LTS; max 95% seed CI `0.79` pts). All sweeps (`50` incidents × `3` seeds), both fabric benchmarks, and figure generation are included.
+The main run (`150` incidents × `10` seeds across `258` Topology Zoo graphs, REPETITA commit `9426854a948663a363b8afaad1417e95b188ec4d`) completed in **126 s** on a GCP `c3-standard-4` (4 vCPUs, Ubuntu 24.04 LTS; max 95% seed CI `0.79` pts using `1.96 * SE`, or `0.91` pts with `t_{0.975,9}`). To reproduce `results/sweeps/` bit-for-bit, check out tag `v1.0` before running `gcp/setup_and_run.sh` (tags `v1.3`/`v1.4` correspond to the Qwen/Gemini pilots, and `v1.6` to the 1,000×10 fabric runs).
 
 ## Key Results Summary (`results/summary.csv`)
 
