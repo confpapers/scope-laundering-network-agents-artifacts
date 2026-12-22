@@ -1,0 +1,69 @@
+# Scope Laundering Against Alarm-Scoped Authorization — Artifacts
+
+Reproducible simulation code, data-center fabric benchmarks, sensitivity sweeps, plotting scripts, and raw outputs for:
+
+> **Forged Alarms Widen the Gate: Scope Laundering Against Alarm-Scoped Authorization for Network Operations Agents**  
+> Deepak Mohanty, Zscaler Inc. (`dmohanty@ieee.org`)
+
+## Directory Layout
+
+```text
+scope-laundering-network-agents-artifacts/
+├── .gitignore
+├── LICENSE                  # MIT License
+├── README.md                # This file
+├── requirements.txt         # numpy, scipy, matplotlib
+├── TOPOLOGY_COMMIT.txt      # Exact REPETITA git commit SHA (9426854a...)
+├── gcp/
+│   └── setup_and_run.sh     # End-to-end GCP / Linux reproduction script
+├── scripts/
+│   ├── sim.py               # Unified simulator (main run, sweeps, CIs, bounds, decomp)
+│   ├── run_fabrics.py       # k=8 fat-tree (80 sw) & 8x32 leaf-spine (40 sw) runner
+│   ├── compare.py           # Comparison helper against original Table III
+│   └── plot_figures.py      # Generates Figures 2-5 directly from results/ CSVs
+├── results/
+│   ├── summary.csv          # Main-run macro-averaged rates (8 gates x k=0..3)
+│   ├── summary_ci95.csv     # Per-seed 95% confidence intervals (max 0.86 pts)
+│   ├── fabrics_summary.csv  # Data-center fabric results
+│   ├── per_topology.csv     # Per-topology G4 (k=1) raw A2 laundering
+│   ├── meta.json            # Full config, bound check, widening, escalation decomp
+│   └── sweeps/              # All sensitivity sweep CSVs & meta.json files
+└── figures/
+    ├── fig2.png             # Conditional laundering by footprint (incl. Self)
+    ├── fig3.png             # Escalation vs. conditional A2 laundering (k=0..3)
+    ├── fig4.png             # Escalation vs. alarm delivery probability
+    └── fig5.png             # Correlated loss & policy-fault distance
+```
+
+## Quick Reproduction
+
+```bash
+pip install -r requirements.txt
+bash gcp/setup_and_run.sh
+```
+
+The main run (`150` incidents × `10` seeds across `258` Topology Zoo graphs, REPETITA commit `9426854a948663a363b8afaad1417e95b188ec4d`) completed in **104 s** on a GCP `c3-standard-4` (4 vCPUs, Ubuntu 24.04 LTS). All sweeps (`50` incidents × `3` seeds), both fabric benchmarks, and figure generation finished in ~5 min total.
+
+## Key Results Summary (`results/summary.csv`)
+
+| Gate | k | Escalated | Chance | Raw A2 | A1 | A1x | A2 | A2s | A3 | Self |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| G3a (attr.+adj.) | 1 | 9.5 | 33.5 | 100 | 31.6 | 31.1 | 100 | 100 | 100 | 100 |
+| G5 (RCA seed) | 1 | 9.6 | 28.6 | 43.0 | 8.3 | 6.5 | 20.8 | 100 | 83.5 | 24.4 |
+| G4s (strict corr.) | 1 | 28.4 | 24.4 | 26.1 | 5.7 | 6.7 | 3.6 | 2.2 | 100 | 14.3 |
+| G4 (corroborated) | 1 | 20.5 | 24.9 | 27.0 | 5.6 | 6.7 | 3.9 | 100 | 100 | 14.5 |
+| G5 (RCA seed) | 0 | 19.9 | 5.0 | 24.8 | 2.3 | 1.8 | 20.8 | 100 | 85.6 | 14.4 |
+| G3b (self-report) | 0 | 25.0 | 7.9 | 8.5 | 0.1 | 0.1 | 1.0 | 100 | 1.1 | 100 |
+| G4 (corroborated) | 0 | 30.1 | 5.2 | 8.8 | 1.0 | 1.0 | 4.0 | 100 | 100 | 0.6 |
+| G6 (self-attested) | 0 | 32.9 | 7.8 | 7.6 | 0.0 | 0.0 | 0.0 | 0.3 | 1.3 | 100 |
+
+## Publishing to GitHub & Zenodo
+
+```bash
+git remote add origin https://github.com/<your-user>/scope-laundering-network-agents-artifacts.git
+git push -u origin main
+git tag v1.0
+git push origin v1.0
+```
+
+Link the repository in Zenodo to archive `v1.0` and mint a DOI for the Data Availability Statement.

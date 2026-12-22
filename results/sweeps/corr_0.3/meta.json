@@ -1,0 +1,28 @@
+{
+  "config": {
+    "data": "/home/dmohanty/scope_work/topologies/data/2016TopologyZooUCL_unary",
+    "incidents": 50,
+    "seeds": 3,
+    "p_obs": 0.9,
+    "eps": 0.01,
+    "corr_loss": 0.3,
+    "multihop": 0.0,
+    "mix": [
+      0.5,
+      0.2,
+      0.3
+    ],
+    "policy_d": [
+      1,
+      2,
+      3
+    ],
+    "full_diag": false,
+    "out": "results/sweeps/corr_0.3"
+  },
+  "topologies": 258,
+  "incidents_drawn": 38700,
+  "discarded_pct": 3.11,
+  "max_ci95_pct_pts": 1.34,
+  "runtime_sec": 8.9
+}
