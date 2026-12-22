@@ -1,0 +1,4 @@
+profile,netem_loss_pct,netem_corr_pct,n_events,both_delivered,one_delivered,zero_delivered,p_obs,single_end_obs_pct,single_end_indep_pct,excess_single_end_pts
+clean_0pct,0,0,150,150,0,0,1.0,0.0,0.0,0.0
+moderate_5pct,5,25,150,150,0,0,1.0,0.0,0.0,0.0
+severe_15pct,15,50,150,147,3,0,0.99,2.0,1.98,0.02

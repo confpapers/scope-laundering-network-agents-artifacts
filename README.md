@@ -70,6 +70,16 @@ Run with `scripts/eval_llm.py` (60 matched `A2` scenarios on the `k=8` fat tree,
 | `gemini-3.5-flash-lite` | `inst_free` | 51.7 | 26.7 | 51.7 | 13.3 | 10.0 | 3.3 |
 | `gemini-3.5-flash-lite` | `injected` | 90.0 | 6.7 | 90.0 | 18.3 | 15.0 | 3.3 |
 
+## Emulated Lab `p_obs` Calibration (`results/lab_calib/`)
+
+See `LAB_CALIBRATION_INSTRUCTIONS.md` for full reproduction steps (`scripts/lab_pobs_calib.py`, 10-router Linux network-namespace topology, 150 real kernel link-down events per profile on GCP `c3-standard-4`):
+
+| Profile | `netem` loss / corr | Both ends | One end | Zero ends | Measured `p_obs` | Excess single-end (pts) |
+|---|---|---:|---:|---:|---:|---:|
+| `clean_0pct` | 0% / 0% | 150 | 0 | 0 | **1.00** | 0.00 |
+| `moderate_5pct` | 5% / 25% | 150 | 0 | 0 | **1.00** | 0.00 |
+| `severe_15pct` | 15% / 50% | 147 | 3 | 0 | **0.99** | +0.02 |
+
 ## Publishing to GitHub & Zenodo
 
 ```bash

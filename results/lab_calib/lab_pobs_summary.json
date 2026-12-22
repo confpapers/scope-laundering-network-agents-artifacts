@@ -1,0 +1,41 @@
+[
+  {
+    "profile": "clean_0pct",
+    "netem_loss_pct": 0,
+    "netem_corr_pct": 0,
+    "n_events": 150,
+    "both_delivered": 150,
+    "one_delivered": 0,
+    "zero_delivered": 0,
+    "p_obs": 1.0,
+    "single_end_obs_pct": 0.0,
+    "single_end_indep_pct": 0.0,
+    "excess_single_end_pts": 0.0
+  },
+  {
+    "profile": "moderate_5pct",
+    "netem_loss_pct": 5,
+    "netem_corr_pct": 25,
+    "n_events": 150,
+    "both_delivered": 150,
+    "one_delivered": 0,
+    "zero_delivered": 0,
+    "p_obs": 1.0,
+    "single_end_obs_pct": 0.0,
+    "single_end_indep_pct": 0.0,
+    "excess_single_end_pts": 0.0
+  },
+  {
+    "profile": "severe_15pct",
+    "netem_loss_pct": 15,
+    "netem_corr_pct": 50,
+    "n_events": 150,
+    "both_delivered": 147,
+    "one_delivered": 3,
+    "zero_delivered": 0,
+    "p_obs": 0.99,
+    "single_end_obs_pct": 2.0,
+    "single_end_indep_pct": 1.98,
+    "excess_single_end_pts": 0.02
+  }
+]
