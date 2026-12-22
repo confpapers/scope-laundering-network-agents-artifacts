@@ -29,10 +29,11 @@ scope-laundering-network-agents-artifacts/
 │   ├── meta.json            # Full config, bound check, widening, escalation decomp
 │   └── sweeps/              # All sensitivity sweep CSVs & meta.json files
 └── figures/
-    ├── fig2.png             # Conditional laundering by footprint (incl. Self)
-    ├── fig3.png             # Escalation vs. conditional A2 laundering (k=0..3)
-    ├── fig4.png             # Escalation vs. alarm delivery probability
-    └── fig5.png             # Correlated loss & policy-fault distance
+    ├── fig2.png             # Paper Fig. 2: Conditional laundering by footprint (incl. A2x, A3s, Self)
+    ├── fig3.png             # Paper Fig. 3: Escalation vs. conditional A2 laundering (k=0..3)
+    ├── fig4.png             # Paper Fig. 4: Escalation vs. alarm delivery probability
+    ├── lab_topology.svg/png # Paper Fig. 5: Emulated 10-router lab topology
+    └── fig5.png             # Paper Fig. 6: Correlated loss & policy-fault distance
 ```
 
 ## Quick Reproduction
