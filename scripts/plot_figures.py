@@ -38,12 +38,13 @@ def plot_fig2():
         ("G6", 0, "G6 self-att. (k=0)"),
     ]
     attacks = [("cond_A1", "A1"), ("cond_A1x", "A1x"), ("cond_A2", "A2"),
-               ("cond_A2s", "A2s"), ("cond_A3", "A3"), ("cond_SELF", "Self")]
+               ("cond_A2x", "A2x"), ("cond_A2s", "A2s"), ("cond_A3", "A3"),
+               ("cond_A3s", "A3s"), ("cond_SELF", "Self")]
     x = np.arange(len(attacks))
     w = 0.2
     colors = ["#4C72B0", "#DD8452", "#55A868", "#C44E52"]
 
-    fig, ax = plt.subplots(figsize=(6.8, 3.2))
+    fig, ax = plt.subplots(figsize=(7.6, 3.2))
     for i, (g, k, label) in enumerate(design):
         vals = [float(rows[(g, k)][col]) for col, _ in attacks]
         ax.bar(x + (i - 1.5) * w, vals, width=w, label=label, color=colors[i], edgecolor="white", linewidth=0.4)

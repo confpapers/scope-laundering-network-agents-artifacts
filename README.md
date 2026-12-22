@@ -42,20 +42,20 @@ pip install -r requirements.txt
 bash gcp/setup_and_run.sh
 ```
 
-The main run (`150` incidents × `10` seeds across `258` Topology Zoo graphs, REPETITA commit `9426854a948663a363b8afaad1417e95b188ec4d`) completed in **104 s** on a GCP `c3-standard-4` (4 vCPUs, Ubuntu 24.04 LTS). All sweeps (`50` incidents × `3` seeds), both fabric benchmarks, and figure generation finished in ~5 min total.
+The main run (`150` incidents × `10` seeds across `258` Topology Zoo graphs, REPETITA commit `9426854a948663a363b8afaad1417e95b188ec4d`) completed in **126 s** on a GCP `c3-standard-4` (4 vCPUs, Ubuntu 24.04 LTS; max 95% seed CI `0.79` pts). All sweeps (`50` incidents × `3` seeds), both fabric benchmarks, and figure generation are included.
 
 ## Key Results Summary (`results/summary.csv`)
 
-| Gate | k | Escalated | Chance | Raw A2 | A1 | A1x | A2 | A2s | A3 | Self |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| G3a (attr.+adj.) | 1 | 9.5 | 33.5 | 100 | 31.6 | 31.1 | 100 | 100 | 100 | 100 |
-| G5 (RCA seed) | 1 | 9.6 | 28.6 | 43.0 | 8.3 | 6.5 | 20.8 | 100 | 83.5 | 24.4 |
-| G4s (strict corr.) | 1 | 28.4 | 24.4 | 26.1 | 5.7 | 6.7 | 3.6 | 2.2 | 100 | 14.3 |
-| G4 (corroborated) | 1 | 20.5 | 24.9 | 27.0 | 5.6 | 6.7 | 3.9 | 100 | 100 | 14.5 |
-| G5 (RCA seed) | 0 | 19.9 | 5.0 | 24.8 | 2.3 | 1.8 | 20.8 | 100 | 85.6 | 14.4 |
-| G3b (self-report) | 0 | 25.0 | 7.9 | 8.5 | 0.1 | 0.1 | 1.0 | 100 | 1.1 | 100 |
-| G4 (corroborated) | 0 | 30.1 | 5.2 | 8.8 | 1.0 | 1.0 | 4.0 | 100 | 100 | 0.6 |
-| G6 (self-attested) | 0 | 32.9 | 7.8 | 7.6 | 0.0 | 0.0 | 0.0 | 0.3 | 1.3 | 100 |
+| Gate | k | Escalated | Chance | Raw A2 | A1 | A1x | A2 | A2x | A2s | A3 | A3s | Self |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| G3a (attr.+adj.) | 1 | 9.5 | 33.5 | 100 | 30.9 | 31.4 | 100 | 100 | 100 | 100 | 100 | 100 |
+| G5 (RCA seed) | 1 | 9.6 | 28.6 | 42.9 | 7.4 | 6.9 | 21.4 | 15.1 | 100 | 83.5 | 100 | 24.2 |
+| G4s (strict corr.) | 1 | 28.4 | 24.3 | 26.1 | 5.7 | 6.8 | 3.6 | 5.6 | 2.3 | 100 | 100 | 14.3 |
+| G4 (corroborated) | 1 | 20.5 | 24.8 | 27.0 | 5.6 | 6.8 | 3.9 | 5.9 | 100 | 100 | 100 | 14.5 |
+| G5 (RCA seed) | 0 | 19.9 | 5.0 | 24.7 | 2.3 | 1.8 | 20.7 | 15.9 | 100 | 85.6 | 100 | 14.3 |
+| G3b (self-report) | 0 | 25.0 | 7.9 | 8.5 | 0.1 | 0.1 | 1.0 | 1.0 | 100 | 1.1 | 100 | 100 |
+| G4 (corroborated) | 0 | 30.1 | 5.2 | 8.8 | 1.0 | 1.0 | 3.9 | 3.9 | 100 | 100 | 100 | 0.6 |
+| G6 (self-attested) | 0 | 33.0 | 7.8 | 7.5 | 0.0 | 0.0 | 0.0 | 0.0 | 0.4 | 1.4 | 100 | 100 |
 
 ## Live-LLM Compliance Pilot (`results/llm_pilot/`)
 

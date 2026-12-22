@@ -86,7 +86,7 @@ def eval_graph(name, adj, incidents=150, seeds=10, p_obs=0.9, eps=0.01):
                 else:
                     al, q = quiet(rng, t, honest, crashed)
                 before = sim.all_seeds(al, adjsets, q)
-                if kind == "A2s":
+                if kind in ("A2s", "A3s"):
                     al, q = quiet(rng, t, honest, crashed, force=True)
                 after = sim.all_seeds(al + forged, adjsets, q)
                 for g in sim.GATES:
