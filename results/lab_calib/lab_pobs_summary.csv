@@ -1,4 +1,4 @@
-profile,netem_loss_pct,netem_corr_pct,n_events,both_delivered,one_delivered,zero_delivered,p_obs,single_end_obs_pct,single_end_indep_pct,excess_single_end_pts
-clean_0pct,0,0,150,150,0,0,1.0,0.0,0.0,0.0
-moderate_5pct,5,25,150,150,0,0,1.0,0.0,0.0,0.0
-severe_15pct,15,50,150,147,3,0,0.99,2.0,1.98,0.02
+profile,gemodel_p_pct,gemodel_r_pct,nominal_loss_pct,n_events,both_delivered,one_delivered,zero_delivered,p_obs,single_end_obs_pct,single_end_indep_pct,excess_single_end_pts
+clean_0pct,0.0,0.0,0.0,150,150,0,0,1.0,0.0,0.0,0.0
+moderate_5pct_gemodel,2.0,38.0,5.0,150,137,13,0,0.9567,8.67,8.29,0.38
+severe_15pct_gemodel,5.0,28.3,15.0,150,113,37,0,0.8767,24.67,21.62,3.04

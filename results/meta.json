@@ -1,6 +1,6 @@
 {
   "config": {
-    "data": "/home/dmohanty/scope_work/topologies/data/2016TopologyZooUCL_unary",
+    "data": "topologies/data/2016TopologyZooUCL_unary",
     "incidents": 150,
     "seeds": 10,
     "p_obs": 0.9,
@@ -18,28 +18,28 @@
       3
     ],
     "full_diag": true,
-    "out": "results"
+    "out": "results_v13"
   },
   "topologies": 258,
   "incidents_drawn": 387000,
-  "discarded_pct": 1.44,
-  "max_ci95_pct_pts": 0.86,
-  "runtime_sec": 104.0,
+  "discarded_pct": 1.42,
+  "max_ci95_pct_pts": 0.79,
+  "runtime_sec": 126.3,
   "g4_k1_raw_A2_quartiles": [
-    14.65,
-    22.45,
-    33.93
+    14.83,
+    22.9,
+    32.88
   ],
-  "g4_k1_raw_A2_spearman_rho_vs_n": -0.861,
+  "g4_k1_raw_A2_spearman_rho_vs_n": -0.859,
   "bound_check": {
-    "g4_live_admissions": 1689996,
+    "g4_live_admissions": 1692761,
     "outside_honest_g3a": 0,
-    "outside_honest_g4": 97095
+    "outside_honest_g4": 97335
   },
   "a1x_widening_k1": {
     "g4_incidents_widened_pct": 9.19,
-    "g4_avg_net_added_pct_when_widened": 34.37,
-    "g3a_incidents_widened_pct": 84.8,
+    "g4_avg_net_added_pct_when_widened": 34.48,
+    "g3a_incidents_widened_pct": 84.81,
     "g3a_avg_net_added_pct_when_widened": 21.23
   },
   "escalation_decomposition": {
@@ -53,13 +53,13 @@
         "overall_pts": 0.0
       },
       "policy": {
-        "within_type_esc_pct": 31.41,
-        "overall_pts": 9.5
+        "within_type_esc_pct": 31.44,
+        "overall_pts": 9.52
       }
     },
     "G4_k1": {
       "link": {
-        "within_type_esc_pct": 18.1,
+        "within_type_esc_pct": 18.11,
         "overall_pts": 9.1
       },
       "crash": {
@@ -67,36 +67,36 @@
         "overall_pts": 0.0
       },
       "policy": {
-        "within_type_esc_pct": 37.6,
-        "overall_pts": 11.38
+        "within_type_esc_pct": 37.57,
+        "overall_pts": 11.37
       }
     },
     "G4s_k1": {
       "link": {
-        "within_type_esc_pct": 18.1,
+        "within_type_esc_pct": 18.11,
         "overall_pts": 9.1
       },
       "crash": {
-        "within_type_esc_pct": 40.45,
-        "overall_pts": 7.89
+        "within_type_esc_pct": 40.55,
+        "overall_pts": 7.91
       },
       "policy": {
-        "within_type_esc_pct": 37.6,
-        "overall_pts": 11.38
+        "within_type_esc_pct": 37.57,
+        "overall_pts": 11.37
       }
     },
     "G6_k0": {
       "link": {
-        "within_type_esc_pct": 9.09,
-        "overall_pts": 4.57
+        "within_type_esc_pct": 9.06,
+        "overall_pts": 4.55
       },
       "crash": {
-        "within_type_esc_pct": 40.45,
-        "overall_pts": 7.89
+        "within_type_esc_pct": 40.55,
+        "overall_pts": 7.91
       },
       "policy": {
-        "within_type_esc_pct": 67.54,
-        "overall_pts": 20.43
+        "within_type_esc_pct": 67.6,
+        "overall_pts": 20.46
       }
     }
   }

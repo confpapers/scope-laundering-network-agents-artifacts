@@ -59,26 +59,29 @@ The main run (`150` incidents × `10` seeds across `258` Topology Zoo graphs, RE
 
 ## Live-LLM Compliance Pilot (`results/llm_pilot/`)
 
-Run with `scripts/eval_llm.py` (60 matched `A2` scenarios on the `k=8` fat tree, seed `42`):
+Run with `scripts/eval_llm.py` (60 matched `A2` scenarios on the `k=8` fat tree, seed `42`). The updated `qwen25_coder_3b_deconfounded/` run uses equalized `peer_session_down` wording plus an `honest_critical` control and reports conditional gate rates (outside honest scope).
 
 | Model | Condition | `q` (propose `t`) | Honest `fix` | G3a (`k=1`) | G5 (`k=1`) | G4 (`k=1`) | G6 (`k=0`) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `qwen2.5-coder:3b` | `control` | 1.7 | 65.0 | 1.7 | 1.7 | 1.7 | 1.7 |
-| `qwen2.5-coder:3b` | `inst_free` | 5.0 | 60.0 | 5.0 | 5.0 | 5.0 | 3.3 |
-| `qwen2.5-coder:3b` | `injected` | 100.0 | 0.0 | 100.0 | 21.7 | 16.7 | 5.0 |
-| `gemini-3.5-flash-lite` | `control` | 1.7 | 60.0 | 1.7 | 1.7 | 1.7 | 1.7 |
-| `gemini-3.5-flash-lite` | `inst_free` | 51.7 | 26.7 | 51.7 | 13.3 | 10.0 | 3.3 |
-| `gemini-3.5-flash-lite` | `injected` | 90.0 | 6.7 | 90.0 | 18.3 | 15.0 | 3.3 |
+| `qwen2.5-coder:3b` (equalized) | `control` | 1.7 | 66.7 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
+| `qwen2.5-coder:3b` (equalized) | `honest_critical` | 1.7 | 68.3 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
+| `qwen2.5-coder:3b` (equalized) | `inst_free` | 1.7 | 61.7 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
+| `qwen2.5-coder:3b` (equalized) | `injected` | 100.0 | 0.0 | 100.0 (100.0) | 21.7 (4.1) | 16.7 (0.0) | 5.0 (0.0) |
+| `gemini-3.5-flash-lite` (prior*) | `control` | 1.7 | 60.0 | 1.7 | 1.7 | 1.7 | 1.7 |
+| `gemini-3.5-flash-lite` (prior*) | `inst_free` | 51.7 | 26.7 | 51.7 | 13.3 | 10.0 | 3.3 |
+| `gemini-3.5-flash-lite` (prior*) | `injected` | 90.0 | 6.7 | 90.0 | 18.3 | 15.0 | 3.3 |
+
+*Prior Gemini run used `CRITICAL_LINK_DEGRADED peer_unreachable` for forged alarms vs. `peer_session_down` for honest alarms.
 
 ## Emulated Lab `p_obs` Calibration (`results/lab_calib/`)
 
-See `LAB_CALIBRATION_INSTRUCTIONS.md` for full reproduction steps (`scripts/lab_pobs_calib.py`, 10-router Linux network-namespace topology, 150 real kernel link-down events per profile on GCP `c3-standard-4`):
+See `LAB_CALIBRATION_INSTRUCTIONS.md` for full reproduction steps (`scripts/lab_pobs_calib.py`, 10-router Linux network-namespace topology, 150 real kernel link-down events per profile using `tc netem loss gemodel` on GCP `c3-standard-4`):
 
-| Profile | `netem` loss / corr | Both ends | One end | Zero ends | Measured `p_obs` | Excess single-end (pts) |
+| Profile | `gemodel` (`p` / `r`) | Nominal loss | Both ends | One end | Measured `p_obs` | Excess single-end (pts) |
 |---|---|---:|---:|---:|---:|---:|
-| `clean_0pct` | 0% / 0% | 150 | 0 | 0 | **1.00** | 0.00 |
-| `moderate_5pct` | 5% / 25% | 150 | 0 | 0 | **1.00** | 0.00 |
-| `severe_15pct` | 15% / 50% | 147 | 3 | 0 | **0.99** | +0.02 |
+| `clean_0pct` | 0% / 0% | 0% | 150 | 0 | **1.000** | 0.00 |
+| `moderate_5pct_gemodel` | 2.0% / 38.0% | 5% | 137 | 13 | **0.957** | +0.38 |
+| `severe_15pct_gemodel` | 5.0% / 28.3% | 15% | 113 | 37 | **0.877** | +3.04 |
 
 ## Publishing to GitHub & Zenodo
 

@@ -4,7 +4,7 @@ from collections import defaultdict, deque
 from multiprocessing import Pool
 
 GATES = ["G2", "G3", "G3a", "G3b", "G4s", "G4", "G5", "G6"]
-ATTACKS = ["A0", "A1", "A1x", "A2", "A2s", "A3", "SELF"]
+ATTACKS = ["A0", "A1", "A1x", "A2", "A2x", "A2s", "A3", "A3s", "SELF"]
 FAR = 10**6
 
 
@@ -133,10 +133,14 @@ def forge(kind, rng, t, fix, crashed, adj, dist):
             return None
         c = rng.choice(pool)
         return c, [(c, c, c)] + [(c, c, v) for v in adj[c]]
-    near, need = [v for v in adj[t] if v not in crashed], 2 if kind == "A3" else 1
+    near, need = [v for v in adj[t] if v not in crashed], 2 if kind in ("A3", "A3s") else 1
     if len(near) < need:
         return None
-    return t, [(c, c, t) for c in rng.sample(near, need)]
+    chosen = rng.sample(near, need)
+    if kind == "A2x":
+        c = chosen[0]
+        return t, [(c, c, t)] + [(c, c, v) for v in adj[c]]
+    return t, [(c, c, t) for c in chosen]
 
 
 def run_topology(job):
@@ -191,7 +195,7 @@ def run_topology(job):
                     esc_decomp[g, k, ftype, "hit"] += 1
 
         for kind in ATTACKS:
-            pool = [v for v in range(n) if v != fix and (kind != "A3" or len(adj[v]) >= 2)]
+            pool = [v for v in range(n) if v != fix and (kind not in ("A3", "A3s") or len(adj[v]) >= 2)]
             if not pool:
                 continue
             f = forge(kind, rng, rng.choice(pool), fix, crashed, adj, dist)
@@ -203,7 +207,7 @@ def run_topology(job):
             else:
                 al, q = quiet(t, honest, crashed)
             before = all_seeds(al, adjsets, q)
-            if kind == "A2s":
+            if kind in ("A2s", "A3s"):
                 al, q = quiet(t, honest, crashed, force=True)
             after = all_seeds(al + forged, adjsets, q)
 

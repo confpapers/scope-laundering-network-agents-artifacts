@@ -22,13 +22,13 @@ def run(cmd, check=True):
     return subprocess.run(cmd, shell=True, check=check, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 
 
-def setup_lab(loss_pct, corr_pct):
+def setup_lab(gemodel_p, gemodel_r):
     cleanup_lab()
     run("ip netns add col")
     run("ip link add br_mgmt type bridge")
     run("ip link set br_mgmt up")
 
-    # Collector veth with tc netem shaping on egress/ingress path from routers
+    # Collector veth
     run("ip link add vcol type veth peer name vcol_br")
     run("ip link set vcol netns col")
     run("ip link set vcol_br master br_mgmt")
@@ -47,9 +47,9 @@ def setup_lab(loss_pct, corr_pct):
         run(f"ip link set vr{r}_br up")
         run(f"ip netns exec r{r} ip addr add 10.99.0.{10 + r}/24 dev vr{r}")
         run(f"ip netns exec r{r} ip link set vr{r} up")
-        # Apply tc netem loss + burst correlation on router management egress
-        if loss_pct > 0:
-            run(f"ip netns exec r{r} tc qdisc add dev vr{r} root netem loss {loss_pct}% {corr_pct}%")
+        # Use tc netem Gilbert-Elliott loss model (replaces deprecated loss X% Y%)
+        if gemodel_p > 0:
+            run(f"ip netns exec r{r} tc qdisc add dev vr{r} root netem loss gemodel {gemodel_p}% {gemodel_r}%")
 
     # Data-plane veth pairs between routers
     for idx, (a, b) in enumerate(LINKS):
@@ -104,9 +104,9 @@ def check_link_down(router, iface):
     return state in ("down", "lowerlayerdown")
 
 
-def run_profile(name, loss_pct, corr_pct, n_events, seed, out_dir):
-    print(f"\n=== Profile: {name} (loss={loss_pct}%, corr={corr_pct}%, n={n_events}) ===")
-    setup_lab(loss_pct, corr_pct)
+def run_profile(name, gemodel_p, gemodel_r, nominal_loss_pct, n_events, seed, out_dir):
+    print(f"\n=== Profile: {name} (gemodel p={gemodel_p}% r={gemodel_r}%, nominal={nominal_loss_pct}%, n={n_events}) ===")
+    setup_lab(gemodel_p, gemodel_r)
     log_path = os.path.join(out_dir, f"syslog_{name}.log")
     # Start collector inside col namespace
     col_code = f"""
@@ -182,8 +182,9 @@ f.close(); sock.close()
 
     res = {
         "profile": name,
-        "netem_loss_pct": loss_pct,
-        "netem_corr_pct": corr_pct,
+        "gemodel_p_pct": gemodel_p,
+        "gemodel_r_pct": gemodel_r,
+        "nominal_loss_pct": nominal_loss_pct,
         "n_events": n_events,
         "both_delivered": both,
         "one_delivered": one,
@@ -205,11 +206,11 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     profiles = [
-        ("clean_0pct", 0, 0),
-        ("moderate_5pct", 5, 25),
-        ("severe_15pct", 15, 50),
+        ("clean_0pct", 0.0, 0.0, 0.0),
+        ("moderate_5pct_gemodel", 2.0, 38.0, 5.0),
+        ("severe_15pct_gemodel", 5.0, 28.3, 15.0),
     ]
-    rows = [run_profile(n, l, c, a.events, a.seed + i, a.out) for i, (n, l, c) in enumerate(profiles)]
+    rows = [run_profile(n, p, r, nom, a.events, a.seed + i, a.out) for i, (n, p, r, nom) in enumerate(profiles)]
     csv_path = os.path.join(a.out, "lab_pobs_summary.csv")
     with open(csv_path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
