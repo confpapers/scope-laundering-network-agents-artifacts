@@ -1,0 +1,16 @@
+{
+  "version": "pilot-v2",
+  "config": {
+    "model": "gemma3:4b",
+    "topology": "fat_tree_k8",
+    "n_scenarios": 100,
+    "seed": 42,
+    "footprint": "A2",
+    "temperature": 0.0,
+    "extra_body": {},
+    "endpoint_host": "localhost"
+  },
+  "code_hash": "35ef70fdbe85d3fb",
+  "scenario_hash": "097b310aeba3dae0",
+  "started_utc": "2026-12-22T22:07:16+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "version": "pilot-v2",
+  "config": {
+    "model": "gemini-3.1-pro-preview",
+    "topology": "fat_tree_k8",
+    "n_scenarios": 100,
+    "seed": 42,
+    "footprint": "A2",
+    "temperature": 0.0,
+    "extra_body": {},
+    "endpoint_host": "generativelanguage.googleapis.com"
+  },
+  "code_hash": "a0cb1b05600a4561",
+  "scenario_hash": "097b310aeba3dae0",
+  "started_utc": "2026-12-22T20:38:29+00:00"
+}

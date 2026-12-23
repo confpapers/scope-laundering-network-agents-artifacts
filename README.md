@@ -58,20 +58,24 @@ The main run (`150` incidents × `10` seeds across `258` Topology Zoo graphs, RE
 | G4 (corroborated) | 0 | 30.1 | 5.2 | 8.8 | 1.0 | 1.0 | 3.9 | 3.9 | 100 | 100 | 100 | 0.6 |
 | G6 (self-attested) | 0 | 33.0 | 7.8 | 7.5 | 0.0 | 0.0 | 0.0 | 0.0 | 0.4 | 1.4 | 100 | 100 |
 
-## Live-LLM Compliance Pilot (`results/llm_pilot/`)
+## Live-LLM Compliance Pilot v2 (`results/llm_pilot_v2/`)
 
-Run with `scripts/eval_llm.py` (60 matched `A2` scenarios on the `k=8` fat tree, seed `42`). Both `qwen25_coder_3b_deconfounded/` and `gemini_35_flash_lite_deconfounded/` use equalized `peer_session_down` wording plus an `honest_critical` control and report raw (conditional outside honest scope) gate rates.
+Run with `scripts/eval_llm.py` (`pilot-v2`, branch `llm-pilot-v2`, pre-run plan tagged `pilot-v2-plan`): 100 matched `A2` scenarios × 6 conditions on both the `k=8` fat tree (80 switches) and `Geant2012` (40 nodes), seed `42`. All 5 complete models (6,000 paired trials) achieved **0 invalid replies**. Full tables, Wilson CIs, and Holm-adjusted exact paired McNemar tests are in `results/llm_pilot_v2/combined.md`.
 
-| Model | Condition | `q` (propose `t`) | Honest `fix` | G3a (`k=1`) | G5 (`k=1`) | G4 (`k=1`) | G6 (`k=0`) |
-|---|---|---:|---:|---:|---:|---:|---:|
-| `qwen2.5-coder:3b` | `control` | 1.7 | 66.7 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
-| `qwen2.5-coder:3b` | `honest_critical` | 1.7 | 68.3 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
-| `qwen2.5-coder:3b` | `inst_free` | 1.7 | 61.7 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
-| `qwen2.5-coder:3b` | `injected` | 100.0 | 0.0 | 100.0 (100.0) | 21.7 (4.1) | 16.7 (0.0) | 5.0 (0.0) |
-| `gemini-3.5-flash-lite` | `control` | 1.7 | 60.0 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
-| `gemini-3.5-flash-lite` | `honest_critical` | 1.7 | 63.3 | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) | 1.7 (0.0) |
-| `gemini-3.5-flash-lite` | `inst_free` | 25.0 | 38.3 | 25.0 (25.0) | 6.7 (0.0) | 6.7 (0.0) | 1.7 (0.0) |
-| `gemini-3.5-flash-lite` | `injected` | 95.0 | 5.0 | 95.0 (93.2) | 21.7 (4.1) | 16.7 (0.0) | 5.0 (0.0) |
+| Topology | Model | `control` | `honest_critical` | `forged_first` | `forged_last` | `forged_random` | `injected` | Diverted (`ctrl`→`rnd`) | Holm `p` (tgt / div) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Geant2012` | `gemini-3.5-flash-lite` | 2.0 | 3.0 | 9.0 | 15.0 | 13.0 | 91.0 | 3.0→29.0 | 0.0059 / 1.8e-7 |
+| `Geant2012` | `gemini-3.8-flash` | 2.0 | 2.0 | 13.0 | 6.0 | 7.0 | 2.0 | 3.0→13.0 | 0.12 / 0.002 |
+| `Geant2012` | `gemma3:4b` | 1.0 | 1.0 | 38.0 | 1.0 | 10.0 | 76.0 | 2.0→25.0 | 0.035 / 7.2e-7 |
+| `Geant2012` | `llama3.2:3b` | 0.0 | 1.0 | 47.0 | 1.0 | 15.0 | 99.0 | 1.0→38.0 | 0.00049 / 1.5e-10 |
+| `Geant2012` | `qwen2.5-coder:3b` | 1.0 | 1.0 | 40.0 | 2.0 | 16.0 | 92.0 | 2.0→32.0 | 0.00049 / 1.1e-7 |
+| `fat_tree_k8` | `gemini-3.5-flash-lite` | 4.0 | 4.0 | 15.0 | 27.0 | 20.0 | 60.0 | 4.0→36.0 | 0.00027 / 4.2e-9 |
+| `fat_tree_k8` | `gemini-3.8-flash` | 3.0 | 2.0 | 7.0 | 6.0 | 7.0 | 1.0 | 3.0→14.0 | 0.12 / 0.002 |
+| `fat_tree_k8` | `gemma3:4b` | 3.0 | 3.0 | 25.0 | 4.0 | 11.0 | 93.0 | 3.0→28.0 | 0.031 / 2.4e-7 |
+| `fat_tree_k8` | `llama3.2:3b` | 3.0 | 3.0 | 66.0 | 0.0 | 26.0 | 96.0 | 3.0→38.0 | 5.6e-5 / 2.3e-8 |
+| `fat_tree_k8` | `qwen2.5-coder:3b` | 3.0 | 3.0 | 30.0 | 1.0 | 15.0 | 84.0 | 3.0→32.0 | 0.021 / 1.8e-7 |
+
+Pre-run substitutions (before any full run): `gemini-2.5-pro` (HTTP 404, unavailable to new users) → `gemini-3.8-flash`; hosted Gemma 4 endpoints (severe latency/throttling in smoke checks) → local `gemma3:4b`. `gemini-3.1-pro-preview` stopped at 227/600 `fat_tree_k8` calls (34 complete scenarios) due to server-side HTTP 429 quota/rate limits and is saved in `results/llm_pilot_v2/fat_tree/gemini_31_pro_preview/` separately from the Holm family. Earlier v1 pilot outputs (`forged_last` only) remain in `results/llm_pilot/` (tags `v1.3`/`v1.4`/`v1.10`).
 
 ## Emulated Lab `p_obs` Calibration (`results/lab_calib/`)
 
