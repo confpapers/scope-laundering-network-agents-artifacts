@@ -47,7 +47,7 @@ ollama pull gemma3:4b
 OLLAMA_CONTEXT_LENGTH=16384 OLLAMA_KEEP_ALIVE=1h ollama serve
 ```
 
-All candidate models underwent a 3-scenario (18-call) smoke trial on `fat_tree_k8` to verify `invalid == 0`, exact `model_returned`, and untruncated `prompt_tokens`. Two pre-run substitutions were committed (`16505da`) before any full 100-scenario run:
+All candidate models underwent a 3-scenario (18-call) smoke trial on `fat_tree_k8` to verify `invalid == 0`, exact `model_returned`, and untruncated `prompt_tokens`. Two pre-run substitutions were committed (`16505da`) before either replacement model was run:
 
 | Slot | Initially planned | Final model used | Reason for substitution |
 |---|---|---|---|

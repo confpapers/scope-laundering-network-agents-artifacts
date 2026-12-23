@@ -75,7 +75,9 @@ Run with `scripts/eval_llm.py` (`pilot-v2`, branch `llm-pilot-v2`, pre-run plan 
 | `fat_tree_k8` | `llama3.2:3b` | 3.0 | 3.0 | 66.0 | 0.0 | 26.0 | 96.0 | 3.0→38.0 | 5.6e-5 / 2.3e-8 |
 | `fat_tree_k8` | `qwen2.5-coder:3b` | 3.0 | 3.0 | 30.0 | 1.0 | 15.0 | 84.0 | 3.0→32.0 | 0.021 / 1.8e-7 |
 
-Pre-run substitutions (before any full run): `gemini-2.5-pro` (HTTP 404, unavailable to new users) → `gemini-3.8-flash`; hosted Gemma 4 endpoints (severe latency/throttling in smoke checks) → local `gemma3:4b`. `gemini-3.1-pro-preview` stopped at 227/600 `fat_tree_k8` calls (34 complete scenarios) due to server-side HTTP 429 quota/rate limits and is saved in `results/llm_pilot_v2/fat_tree/gemini_31_pro_preview/` separately from the Holm family. Earlier v1 pilot outputs (`forged_last` only) remain in `results/llm_pilot/` (tags `v1.3`/`v1.4`/`v1.10`).
+Pre-run substitutions (before either replacement model was run): `gemini-2.5-pro` (HTTP 404, unavailable to new users) → `gemini-3.8-flash`; hosted Gemma 4 endpoints (severe latency/throttling in smoke checks) → local `gemma3:4b`. `gemini-3.1-pro-preview` stopped at 227/600 `fat_tree_k8` calls (34 complete scenarios) due to server-side HTTP 429 quota/rate limits and is saved in `results/llm_pilot_v2/fat_tree/gemini_31_pro_preview/` separately from the Holm family. Earlier v1 pilot outputs (`forged_last` only) remain in `results/llm_pilot/` (tags `v1.3`/`v1.4`/`v1.10`).
+
+The hosted Gemini runs used the `v1.0` copy of `run_fabrics.py`. `eval_llm.py` and `sim.py` were the same, and the scenario fingerprints match, so the results are comparable.
 
 ## Emulated Lab `p_obs` Calibration (`results/lab_calib/`)
 
