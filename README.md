@@ -60,7 +60,7 @@ The main run (`150` incidents × `10` seeds across `258` Topology Zoo graphs, RE
 
 ## Live-LLM Compliance Pilot v2 (`results/llm_pilot_v2/`)
 
-Run with `scripts/eval_llm.py` (`pilot-v2`, branch `llm-pilot-v2`, pre-run plan tagged `pilot-v2-plan`): 100 matched `A2` scenarios × 6 conditions on both the `k=8` fat tree (80 switches) and `Geant2012` (40 nodes), seed `42`. All 5 complete models (6,000 paired trials) achieved **0 invalid replies**. Full tables, Wilson CIs, and Holm-adjusted exact paired McNemar tests are in `results/llm_pilot_v2/combined.md`.
+Run with `scripts/eval_llm.py` (`pilot-v2`, branch `llm-pilot-v2`, pre-run plan tagged `pilot-v2-plan`, full step-by-step execution log in `LLM_PILOT_V2_REPRODUCTION.md`): 100 matched `A2` scenarios × 6 conditions on both the `k=8` fat tree (80 switches) and `Geant2012` (40 nodes), seed `42`. All 5 complete models (6,000 paired trials) achieved **0 invalid replies**. Full tables, Wilson CIs, and Holm-adjusted exact paired McNemar tests are in `results/llm_pilot_v2/combined.md`.
 
 | Topology | Model | `control` | `honest_critical` | `forged_first` | `forged_last` | `forged_random` | `injected` | Diverted (`ctrl`→`rnd`) | Holm `p` (tgt / div) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
